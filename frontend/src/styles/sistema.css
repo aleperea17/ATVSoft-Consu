@@ -1,0 +1,18 @@
+/* Lo poco que este sistema agrega sobre los estilos de ATV Ops (app.css): la marca del
+   login, que allá es un logo en imagen y acá es el nombre del sistema. */
+.login-marca {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+.login-marca .brand-mark {
+  width: 36px;
+  height: 36px;
+  font-size: 16px;
+  color: #fff;
+  font-weight: 700;
+}
+.login-marca .brand-name { font-size: 18px; }
+.sidebar .brand-mark { color: #fff; font-weight: 700; font-size: 14px; }

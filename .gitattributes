@@ -1,0 +1,4 @@
+# Todo el texto se guarda con fin de línea Unix, se clone donde se clone: un Dockerfile
+# o un nginx.conf con fin de línea de Windows rompe el build en el servidor.
+* text=auto eol=lf
+*.png binary

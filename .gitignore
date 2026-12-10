@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Entorno (nunca versionar secretos)
+.env
+backend/.env
+frontend/.env.local
+
+# Los datos de Postgres en el servidor y la base SQLite de desarrollo
+pgdata/
+backend/data/
+data/
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/

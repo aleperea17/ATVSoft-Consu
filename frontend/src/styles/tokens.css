@@ -1,0 +1,91 @@
+/*
+ * ATV Ops — design tokens
+ * Marca: rojo ATV sobre hueso. Tipografía: Instrument Sans.
+ *
+ * La regla del color, que vale para todo el sistema: un color, un trabajo.
+ *
+ *   --brand        la marca. Navegación y acciones: el tab activo, un chip elegido, un
+ *                  botón primario. NUNCA un dato. Una barra roja de agendas se lee como
+ *                  si algo estuviera mal, y no lo está.
+ *   --ok/--warn/--alert   el juicio sobre un número, contra su rango sano. Solo eso.
+ *   --s1…--s5      las series de los gráficos. No opinan: distinguen una línea de otra.
+ *                  El número opina, el color no.
+ */
+:root {
+  /* Superficies: hueso de fondo, tarjetas blancas.
+     El fondo tira bastante más oscuro que el blanco a propósito: con el hueso casi
+     blanco de antes la tarjeta no se despegaba y todo el peso de separarlas caía en el
+     borde, que quedaba invisible. */
+  --bg: #f1eee8;
+  --surface: #ffffff;
+  --surface-2: #f6f4f0;
+  --surface-3: #e9e4db;
+  --border: #d8cfc1;
+  --border-soft: #e6e0d5;
+
+  /* Texto. Los tres pasan 4.5:1 sobre blanco y sobre el hueso. */
+  --text: #1c1917;
+  --text-2: #57534e;
+  --text-3: #78716c;
+
+  /* Rojo ATV — la marca. En claro el hover va más oscuro, no más claro. */
+  --brand: #c81e1a;
+  --brand-hi: #a31714;
+  --brand-dim: rgba(200, 30, 26, 0.08);
+  --brand-line: rgba(200, 30, 26, 0.26);
+
+  /* Semánticos: el juicio sobre un número. El rojo de alerta es más oscuro que el de
+     la marca a propósito, así no se confunden de un vistazo. */
+  --ok: #15803d;
+  --ok-dim: rgba(21, 128, 61, 0.09);
+  --warn: #b45309;
+  --warn-dim: rgba(180, 83, 9, 0.10);
+  --alert: #b91c1c;
+  --alert-dim: rgba(185, 28, 28, 0.09);
+  --info: #1d4ed8;
+  --info-dim: rgba(29, 78, 216, 0.09);
+  --off: #78716c;
+  --off-dim: rgba(120, 113, 108, 0.10);
+
+  /* Series de gráficos: grafito, teal y grises. El verde entra solo cuando la serie
+     de verdad es plata que entró. */
+  --s1: #1c1917;
+  --s2: #0d9488;
+  --s3: #a8a29e;
+  --s4: #57534e;
+  --s5: #15803d;
+
+  /* Métrica */
+  --radius: 10px;
+  --radius-sm: 8px;
+  --radius-pill: 999px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  /* Sombra corta y baja: levanta la tarjeta del fondo sin ensuciarla. */
+  --shadow: 0 1px 2px rgba(28, 25, 23, 0.06), 0 1px 1px rgba(28, 25, 23, 0.04);
+
+  /* Instrument Sans: la eligió Franco mirando la maqueta, por el carácter que le da a
+     los números. Si no carga, cae en la del sistema y se lee igual. */
+  --font: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* La paleta del sistema del setter, copiada de SetSystem a pedido de Cris: ahí cada
+     estado tiene su color y el setter lo lee sin leer la palabra. Es la excepción a "un
+     color, un trabajo", y vive solo en la vista del setter. */
+  --set-pitches: #a8a29e;
+  --set-agendas: #7c6cf0;   /* booking rate y la barra de agendas */
+  --set-shows: #0f9fb0;     /* show rate y la barra de shows */
+  --set-closes: #16a34a;    /* close rate y la barra de closes */
+  --set-setting: #d4a03c;   /* setting rate: no tiene barra */
+  --set-chats: #3b6fd4;     /* tasa de agendamiento: los chats que trajo marketing */
+
+  --sidebar-w: 248px;
+  --topbar-h: 60px;
+  --content-max: 1360px;
+}
