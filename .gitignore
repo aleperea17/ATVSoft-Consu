@@ -10,10 +10,12 @@ venv/
 backend/.env
 frontend/.env.local
 
-# Los datos de Postgres en el servidor y la base SQLite de desarrollo
-pgdata/
-backend/data/
-data/
+# Los datos de Postgres en el servidor y la base SQLite de desarrollo.
+# Con la barra adelante: solo estas carpetas. Sin ella, `data/` también dejaba afuera
+# frontend/src/data/, donde vive api.js, y el build del servidor fallaba.
+/pgdata/
+/backend/data/
+/data/
 
 # Node
 frontend/node_modules/
