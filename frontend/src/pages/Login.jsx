@@ -57,13 +57,13 @@ export default function Login() {
   return (
     <div className="login">
       <div className="login-stack">
-        <div className="login-marca">
-          <span className="brand-mark" aria-hidden="true">{MARCA.nombre.slice(0, 1).toUpperCase()}</span>
-          <div>
-            <div className="brand-name">{MARCA.nombre}</div>
-            <div className="brand-sub">{MARCA.sub}</div>
-          </div>
-        </div>
+        <img
+          className="login-logo"
+          src="/logo.svg"
+          alt={MARCA.nombre}
+          width={64}
+          height={64}
+        />
 
         <form className="login-card" onSubmit={onSubmit}>
           <h1 className="login-title">Iniciar sesión</h1>
@@ -83,6 +83,7 @@ export default function Login() {
             <input
               type="password"
               autoComplete="current-password"
+              placeholder="Mínimo 6 caracteres"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
             />

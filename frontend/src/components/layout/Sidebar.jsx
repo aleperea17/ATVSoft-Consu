@@ -5,18 +5,19 @@ import Icon from '../ui/Icon.jsx';
 
 const ROL_LABEL = { admin: 'Admin', founder: 'Founder', operaciones: 'Operaciones', ventas: 'Ventas' };
 
-/* El menú del módulo, igual que en ATV Ops: Webinars con su subpantalla de Agendas, e
- * Integraciones con las Claves API colgando, que son las credenciales de esas mismas
- * plataformas. `roles` deja afuera a quien el backend igual le contestaría 403. */
+/* Los dos ítems del menú de ATV Ops que son de este módulo, tal cual están allá: mismos
+ * grupos, mismos nombres y mismas subpantallas. Al listado se llega desde la pantalla de
+ * Webinars, igual que en Ops. `roles` deja afuera a quien el backend le contestaría 403. */
+const ORDEN_GRUPOS = ['Áreas', 'Sistema'];
+
 const NAV = [
   {
     to: '/webinars',
     icon: 'webinars',
     label: 'Webinars',
-    grupo: 'Webinars',
+    grupo: 'Áreas',
+    roles: ['admin', 'founder', 'operaciones', 'ventas'],
     sub: [
-      { to: '/webinars', label: 'Embudo', end: true },
-      { to: '/webinars/listado', label: 'Listado' },
       // El CTA del webinar es un Typeform: quién lo completó y qué contestó.
       { to: '/webinars/agendas', label: 'Agendas' },
     ],
@@ -28,7 +29,7 @@ const NAV = [
     grupo: 'Sistema',
     roles: ['admin', 'founder', 'operaciones'],
     sub: [
-      { to: '/integraciones', label: 'Tracking de landings', end: true },
+      { to: '/integraciones', label: 'Integraciones', end: true },
       { to: '/claves', label: 'Claves API' },
     ],
   },
@@ -46,8 +47,9 @@ export default function Sidebar() {
   const user = getStoredUser();
   const rol = user?.rol ?? 'operaciones';
   const nav = NAV.filter((i) => !i.roles || i.roles.includes(rol));
-  const grupos = [...new Set(nav.map((i) => i.grupo))]
-    .map((nombre) => ({ nombre, items: nav.filter((i) => i.grupo === nombre) }));
+  const grupos = ORDEN_GRUPOS
+    .map((nombre) => ({ nombre, items: nav.filter((i) => i.grupo === nombre) }))
+    .filter((g) => g.items.length);
 
   function salir() {
     clearSession();
@@ -57,7 +59,7 @@ export default function Sidebar() {
   return (
     <aside className="sidebar">
       <NavLink className="brand" to="/webinars" title="Ir al inicio">
-        <span className="brand-mark" aria-hidden="true">{MARCA.nombre.slice(0, 1).toUpperCase()}</span>
+        <img className="brand-logo" src="/logo.svg" alt={MARCA.nombre} width={34} height={34} />
         <div>
           <div className="brand-name">{MARCA.nombre}</div>
           <div className="brand-sub">{MARCA.sub}</div>
@@ -103,7 +105,7 @@ export default function Sidebar() {
       <div className="sidebar-foot">
         <div className="sidebar-quien">
           <span className="sidebar-account-name" title={user?.username}>
-            {user?.nombre || user?.username || '—'}
+            {user?.username ?? '—'}
           </span>
           <span className="sidebar-rol">{ROL_LABEL[rol] ?? rol}</span>
         </div>
