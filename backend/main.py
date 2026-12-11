@@ -19,6 +19,8 @@ from src.controllers.auth_controller import router as auth_router
 from src.controllers.claves_controller import router as claves_router
 from src.controllers.integraciones_controller import router as integraciones_router
 from src.controllers.meta_controller import router as meta_router
+from src.controllers.registros_controller import publico as registro_publico_router
+from src.controllers.registros_controller import router as registros_router
 from src.controllers.track_controller import router as track_router
 from src.controllers.webinars_controller import router as webinars_router
 from src.db import init_db
@@ -120,6 +122,8 @@ app.include_router(claves_router, prefix="/api/claves", tags=["claves"])
 # Sin sesión: el script de la landing se autentica con el token de la integración, y
 # Zoom con la firma de su secret token.
 app.include_router(track_router, prefix="/api/track", tags=["track"])
+app.include_router(registro_publico_router, prefix="/api/track", tags=["track"])
+app.include_router(registros_router, prefix="/api/registros", tags=["registros"])
 app.include_router(meta_router, prefix="/api/meta", tags=["meta"])
 
 

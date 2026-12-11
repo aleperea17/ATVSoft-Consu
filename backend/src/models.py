@@ -158,3 +158,39 @@ class TrackingEvento(db.Entity):
     referrer = Optional(str, nullable=True)
     session_id = Optional(str, nullable=True, index=True)
     creado_at = Required(datetime, default=datetime.utcnow, index=True)
+
+
+class Registro(db.Entity):
+    """Una persona que se anotó en la landing del webinar, con lo que puso en el formulario.
+
+    El tracking de landings cuenta cuántos se anotaron; esto guarda quiénes. Es la lista
+    con la que se sale a escribir y a llamar, y lo que antes solo quedaba en una planilla.
+    """
+
+    _table_ = _tabla("registros", "Registro")
+
+    id = PrimaryKey(int, auto=True)
+    # A qué clase se anotó: la fecha de inicio que trae la landing (ISO). La misma landing
+    # sirve para la clase siguiente cambiándole la fecha, y los registros no se mezclan.
+    edicion = Optional(str, nullable=True, index=True)
+    # El webinar del sistema, cuando la landing manda el token de su tracking.
+    webinar_id = Optional(int, nullable=True, index=True)
+    nombre = Required(str)
+    email = Required(str, index=True)
+    whatsapp = Optional(str, nullable=True)
+    pais = Optional(str, nullable=True)        # el prefijo elegido: +56, +54…
+    inversion = Optional(str, nullable=True)   # la respuesta textual del formulario
+    # Lo decide la landing: quien puede invertir menos del piso va a otro camino.
+    califica = Required(bool, default=True)
+    origen = Optional(str, nullable=True)
+    utm_source = Optional(str, nullable=True)
+    utm_medium = Optional(str, nullable=True)
+    utm_campaign = Optional(str, nullable=True)
+    utm_content = Optional(str, nullable=True)
+    utm_term = Optional(str, nullable=True)
+    url = Optional(str, nullable=True)
+    referrer = Optional(str, nullable=True)
+    # Quien manda el formulario dos veces es una sola persona: se actualiza y se cuenta.
+    veces = Required(int, default=1)
+    creado_at = Required(datetime, default=datetime.utcnow, index=True)
+    actualizado_at = Required(datetime, default=datetime.utcnow)

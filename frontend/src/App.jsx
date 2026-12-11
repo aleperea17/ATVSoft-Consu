@@ -7,6 +7,7 @@ import Login from './pages/Login.jsx';
 import WebinarAgendas from './pages/WebinarAgendas.jsx';
 import WebinarDetalle from './pages/WebinarDetalle.jsx';
 import WebinarFaseDetalle from './pages/WebinarFaseDetalle.jsx';
+import WebinarRegistros from './pages/WebinarRegistros.jsx';
 import WebinarVivo from './pages/WebinarVivo.jsx';
 import Webinars from './pages/Webinars.jsx';
 import WebinarsListado from './pages/WebinarsListado.jsx';
@@ -27,6 +28,7 @@ export default function App() {
             <Route index element={<Webinars />} />
             <Route path="listado" element={<WebinarsListado />} />
             <Route path="agendas" element={<WebinarAgendas />} />
+            <Route path="registros" element={<WebinarRegistros />} />
             <Route path="nuevo" element={<WebinarDetalle modo="nuevo" />} />
             <Route path=":id/vivo" element={<WebinarVivo />} />
             <Route path=":id/fase/:faseId" element={<WebinarFaseDetalle />} />

@@ -20,6 +20,8 @@ const NAV = [
     sub: [
       // El CTA del webinar es un Typeform: quién lo completó y qué contestó.
       { to: '/webinars/agendas', label: 'Agendas' },
+      // Quién se anotó en la landing: la lista con WhatsApp y lo que puede invertir.
+      { to: '/webinars/registros', label: 'Registros' },
     ],
   },
   {

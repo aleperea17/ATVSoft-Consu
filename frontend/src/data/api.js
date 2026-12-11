@@ -286,3 +286,36 @@ export async function guardarClave(plataforma, campos) {
 export async function probarClave(plataforma) {
   return pedir(`/api/claves/${plataforma}/probar`, { method: 'POST' });
 }
+
+/* ---------------------------------------------------------------- registros */
+
+/** Quién se anotó en la landing. `edicion` es la clase (la fecha que trae la landing). */
+export async function getRegistros(edicion = '', { refrescar = false } = {}) {
+  const q = new URLSearchParams();
+  if (edicion) q.set('edicion', edicion);
+  if (refrescar) q.set('refrescar', 'true');
+  const qs = q.toString();
+  return pedir(`/api/registros${qs ? `?${qs}` : ''}`);
+}
+
+export async function borrarRegistro(id) {
+  return pedir(`/api/registros/${id}`, { method: 'DELETE' });
+}
+
+/** El CSV va con la sesión en el header, así que no sirve un link: se baja y se guarda. */
+export async function descargarRegistrosCsv(edicion = '') {
+  const token = getToken();
+  const qs = edicion ? `?edicion=${encodeURIComponent(edicion)}` : '';
+  const r = await fetch(`${API_BASE}/api/registros/exportar${qs}`, {
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+  });
+  if (!r.ok) throw new Error(`No se pudo exportar (${r.status}).`);
+  const url = URL.createObjectURL(await r.blob());
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'registros-webinar.csv';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}

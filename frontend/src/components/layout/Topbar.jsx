@@ -6,6 +6,7 @@ const TITULOS = {
   '/webinars/listado': 'Webinars · Listado',
   '/webinars/nuevo': 'Webinars · Nuevo',
   '/webinars/agendas': 'Webinars · Agendas',
+  '/webinars/registros': 'Webinars · Registros',
   '/integraciones': 'Integraciones',
   '/claves': 'Claves API',
 };
