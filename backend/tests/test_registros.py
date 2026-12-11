@@ -112,3 +112,19 @@ def test_borrar_un_registro(api, sesion):
     rid = p["registros"][0]["id"]
     assert api.delete(f"/api/registros/{rid}", headers=sesion).json() == {"ok": True}
     assert api.delete(f"/api/registros/{rid}", headers=sesion).status_code == 404
+
+
+def test_inventar_el_encabezado_no_saltea_el_limite(api):
+    """Detrás de los dos nginx, la IP que cuenta es la que anotó el del servidor."""
+    def enviar(i):
+        cadena = f"10.9.{i}.1, 200.50.60.70, 172.18.0.1"   # inventada, real, contenedor
+        return api.post("/api/track/registro", headers={"X-Forwarded-For": cadena}, content=json.dumps({
+            "nombre": "Insistente", "email": f"x{i}@ejemplo.com", "whatsapp": "+56 9 1111 2222",
+            "webinar": "clase-encabezado"})).status_code
+    codigos = [enviar(i) for i in range(32)]
+    assert codigos[:30] == [200] * 30 and codigos[30:] == [429, 429]
+    # Otra persona, desde otra IP real, entra sin problema.
+    otra = api.post("/api/track/registro", headers={"X-Forwarded-For": "200.50.60.99, 172.18.0.1"},
+                    content=json.dumps({"nombre": "Otra", "email": "otra@ejemplo.com",
+                                        "whatsapp": "+56 9 3333 4444", "webinar": "clase-encabezado"}))
+    assert otra.status_code == 200

@@ -6,6 +6,8 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from fastapi.responses import JSONResponse, Response
 from starlette.concurrency import run_in_threadpool
 
+from decouple import config
+
 from src.controllers.auth_controller import get_current_user
 from src.services.registros_services import RegistrosServices
 
@@ -16,6 +18,8 @@ service = RegistrosServices()
 ROLES = frozenset({"admin", "founder", "operaciones", "ventas"})
 ROLES_BORRAR = frozenset({"admin", "founder", "operaciones"})
 _MAX_BODY = 8 * 1024
+# Cuántos nginx hay entre internet y este backend. Con otro armado se cambia por .env.
+_PROXIES = max(1, config("PROXIES_DE_CONFIANZA", default=2, cast=int))
 
 
 def _puede(user: dict = Depends(get_current_user)) -> dict:
@@ -25,9 +29,19 @@ def _puede(user: dict = Depends(get_current_user)) -> dict:
 
 
 def _ip(request: Request) -> str:
-    # Hay dos nginx adelante: el primer valor de la cadena es quien llamó de verdad.
-    cadena = request.headers.get("x-forwarded-for") or ""
-    return cadena.split(",")[0].strip() or (request.client.host if request.client else "")
+    """La IP de quien llamó, para el límite de envíos.
+
+    Cada nginx que pasa el pedido agrega al final de X-Forwarded-For la IP de quien se
+    lo dio. Adelante hay dos (el del servidor y el del contenedor), así que la IP real es
+    la anteúltima: la que anotó el nginx del servidor. Lo que venga antes lo escribió
+    quien llamó, y no se le cree: tomar el primer valor dejaba saltear el límite con solo
+    inventar ese encabezado.
+    """
+    partes = [p.strip() for p in (request.headers.get("x-forwarded-for") or "").split(",") if p.strip()]
+    if len(partes) >= _PROXIES:
+        return partes[-_PROXIES]
+    # Menos saltos de los esperados (en la compu, sin nginx): no hay cadena confiable.
+    return request.client.host if request.client else (partes[0] if partes else "")
 
 
 @publico.post("/registro")
