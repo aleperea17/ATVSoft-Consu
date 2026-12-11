@@ -103,17 +103,13 @@ docker exec -i consu-webinars-db psql -U webinars webinars < respaldo-AAAA-MM-DD
 3. Crear el webinar. En **Integraciones** aparece su script: va en la landing y en la
    thank you page.
 
-## La landing del webinar y los registros
+## Los registros de la landing
 
-`landing/` es la landing de la clase (HTML estático, sin build). El formulario manda cada
-registro a dos lados: a `POST /api/track/registro` de este sistema —se ve en **Webinars →
-Registros**, con exportación a CSV— y a la planilla de Google que ya tenía, que es la que
-dispara los emails.
+La landing de la clase vive en otro repo (`ATVSoft-LandingConsu`). Su formulario manda cada
+registro a `POST /api/track/registro` de este sistema: se guardan en la tabla `registros` y
+se ven en **Webinars → Registros**, con exportación a CSV.
 
-Todo lo que cambia de una clase a otra está en `landing/assets/vsl/config.js`: fecha, grupo
-de WhatsApp, y el `token` del webinar (sale de Integraciones) para que las visitas y los
-registros se sumen a su embudo. Sin token, los registros se guardan igual.
-
-- En el servidor: `deploy/nginx-landing.conf` (archivos estáticos + `/api/track/` al sistema).
-- En la compu: `python deploy/landing-local.py` → http://localhost:5191, con el backend en
-  el 8020. En local el formulario no llama a la planilla de Google.
+El endpoint es público —la landing no tiene sesión—, así que valida cada campo, descarta
+robots con un campo trampa, limita los envíos por IP y cuenta una sola vez a quien manda el
+formulario dos veces. Si la landing manda el token del webinar (sale de Integraciones), el
+registro suma además como opt-in al embudo de ese webinar.
